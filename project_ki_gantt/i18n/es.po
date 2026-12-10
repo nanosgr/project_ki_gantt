@@ -1,0 +1,39 @@
+# Spanish translation of project_ki_gantt
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Language: es\n"
+
+#. module: project_ki_gantt
+#: model:ir.model.fields,field_description:project_ki_gantt.field_project_task__gantt_date_start
+msgid "Planned Start"
+msgstr "Inicio planificado"
+
+#. module: project_ki_gantt
+#: model:ir.model.fields,help:project_ki_gantt.field_project_task__gantt_date_start
+msgid "Start of the task in the Gantt view. The deadline is its end."
+msgstr "Inicio de la tarea en la vista Gantt. La fecha límite es su fin."
+
+#. module: project_ki_gantt
+#. odoo-python
+#: code:addons/project_ki_gantt/models/project_task.py:0
+msgid "The planned start of “%s” cannot be after its deadline."
+msgstr "El inicio planificado de «%s» no puede ser posterior a su fecha límite."
+
+#. module: project_ki_gantt
+#: model_terms:ir.ui.view,arch_db:project_ki_gantt.project_task_view_ki_gantt
+msgid "Tasks"
+msgstr "Tareas"
+
+#. module: project_ki_gantt
+#: model_terms:ir.ui.view,arch_db:project_ki_gantt.project_project_view_ki_gantt
+msgid "Projects"
+msgstr "Proyectos"
+
+#. module: project_ki_gantt
+#: model_terms:ir.ui.view,arch_db:project_ki_gantt.project_task_view_ki_gantt
+msgid "Hours"
+msgstr "Horas"

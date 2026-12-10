@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Agrega "ki_gantt" al view_mode sin pisar el resto de los modos -->
+    <function model="ir.actions.act_window" name="_ki_gantt_add_view_mode"
+              eval="[[
+                  'project.act_project_project_2_project_task_all',
+                  'project.action_view_all_task',
+                  'project.action_view_my_task',
+                  'project.action_view_task',
+                  'project.project_task_action_sub_task',
+              ], 'list']"/>
+    <function model="ir.actions.act_window" name="_ki_gantt_add_view_mode"
+              eval="[[
+                  'project.open_view_project_all',
+                  'project.open_view_project_all_group_stage',
+              ], 'list']"/>
+</odoo>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="project_project_view_ki_gantt" model="ir.ui.view">
+        <field name="name">project.project.view.ki_gantt</field>
+        <field name="model">project.project</field>
+        <field name="arch" type="xml">
+            <ki_gantt string="Projects"
+                      date_start="date_start"
+                      date_stop="date"
+                      default_scale="quarter"
+                      color="color"
+                      avatar="user_id"
+                      unavailability="0">
+                <field name="user_id" widget="many2one_avatar_user"/>
+                <field name="partner_id"/>
+                <field name="stage_id"/>
+                <field name="tag_ids" widget="many2many_tags"/>
+            </ki_gantt>
+        </field>
+    </record>
+</odoo>

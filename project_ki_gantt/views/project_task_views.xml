@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="project_task_view_ki_gantt" model="ir.ui.view">
+        <field name="name">project.task.view.ki_gantt</field>
+        <field name="model">project.task</field>
+        <field name="arch" type="xml">
+            <ki_gantt string="Tasks"
+                      date_start="gantt_date_start"
+                      date_stop="date_deadline"
+                      default_scale="month"
+                      color="project_id"
+                      avatar="user_ids"
+                      dependency_field="depend_on_ids"
+                      parent_field="parent_id"
+                      consolidation="allocated_hours"
+                      consolidation_label="Hours"
+                      workload="1"
+                      default_duration="8"
+                      decoration-success="state == '1_done'"
+                      decoration-muted="state == '1_canceled'"
+                      decoration-warning="state == '04_waiting_normal'">
+                <field name="project_id"/>
+                <field name="user_ids" widget="many2many_avatar_user"/>
+                <field name="stage_id"/>
+                <field name="allocated_hours" widget="float_time"/>
+                <field name="tag_ids" widget="many2many_tags"/>
+            </ki_gantt>
+        </field>
+    </record>
+
+    <!-- Inicio planificado junto a la fecha límite en el formulario -->
+    <record id="project_task_form_ki_gantt" model="ir.ui.view">
+        <field name="name">project.task.form.ki_gantt</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_form2"/>
+        <field name="arch" type="xml">
+            <xpath expr="//label[@for='date_deadline']" position="before">
+                <field name="gantt_date_start"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="project_task_list_ki_gantt" model="ir.ui.view">
+        <field name="name">project.task.list.ki_gantt</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.project_task_view_tree_base"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='date_deadline']" position="before">
+                <field name="gantt_date_start" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
